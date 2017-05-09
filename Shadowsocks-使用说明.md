@@ -37,6 +37,10 @@ sudo less /var/log/shadowsocks.log
 ###### 用 -h 查看所有参数。你也可以使用 [配置文件](https://github.com/shadowsocks/shadowsocks/wiki/Configuration-via-Config-File) 进行配置。
 
 ### 多用户文件配置格式
+###### 建立配置文件
+```
+vi /etc/shadowsocks.json
+```
 ```
 {
     "server":"0.0.0.0",
@@ -48,4 +52,8 @@ sudo less /var/log/shadowsocks.log
     "method":"aes-256-cfb"
 }
 
+```
+```
+ssserver -c /etc/shadowsocks.json -d start
+ssserver -c /etc/shadowsocks.json -d stop
 ```
