@@ -53,6 +53,7 @@ vi /etc/shadowsocks.json
 }
 
 ```
+###### 在后台运行（使用配置文件）
 ```
 ssserver -c /etc/shadowsocks.json -d start
 ssserver -c /etc/shadowsocks.json -d stop
