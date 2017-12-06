@@ -58,3 +58,7 @@ vi /etc/shadowsocks.json
 ssserver -c /etc/shadowsocks.json -d start
 ssserver -c /etc/shadowsocks.json -d stop
 ```
+###### 更新新的协议
+```
+pip install --upgrade git+https://github.com/shadowsocks/shadowsocks.git@master
+```
