@@ -35,6 +35,10 @@ sudo ssserver -d stop
 sudo less /var/log/shadowsocks.log
 ```
 ###### 用 -h 查看所有参数。你也可以使用 [配置文件](https://github.com/shadowsocks/shadowsocks/wiki/Configuration-via-Config-File) 进行配置。
+###### 更新新的协议
+```
+pip install --upgrade git+https://github.com/shadowsocks/shadowsocks.git@master
+```
 
 ### 多用户文件配置格式
 ###### 建立配置文件
@@ -57,8 +61,4 @@ vi /etc/shadowsocks.json
 ```
 ssserver -c /etc/shadowsocks.json -d start
 ssserver -c /etc/shadowsocks.json -d stop
-```
-###### 更新新的协议
-```
-pip install --upgrade git+https://github.com/shadowsocks/shadowsocks.git@master
 ```
