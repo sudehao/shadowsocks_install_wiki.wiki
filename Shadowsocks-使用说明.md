@@ -53,7 +53,8 @@ vi /etc/shadowsocks.json
         "8839":"password"
     },
     "timeout":600,
-    "method":"aes-256-cfb"
+    "method":"aes-256-cfb",
+    "fast_open":true
 }
 
 ```
