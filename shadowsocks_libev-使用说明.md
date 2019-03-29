@@ -8,7 +8,7 @@ sudo sh -c 'printf "deb http://deb.debian.org/debian stretch-backports main" > /
 sudo apt update
 sudo apt -t stretch-backports install shadowsocks-libev
 ```
-**配置与启用**
+**单独端口配置与启用**
 ```
 # Edit the configuration file
 sudo vim /etc/shadowsocks-libev/config.json
@@ -20,6 +20,46 @@ sudo vim /etc/default/shadowsocks-libev
 sudo /etc/init.d/shadowsocks-libev start    # for sysvinit, or
 sudo systemctl start shadowsocks-libev      # for systemd
 ```
+**多端口配置与启用**  
+配置文件
+```bash
+$vim /etc/shadowsocks-libev/mu-config.json # 配置多端口的配置文件
+# 配置文件写法与python版的多端口一样
+{
+  "server":["::0","0.0.0.0"],
+  "port_password": {
+        "8848": "password1",
+        "8838": "password2"
+  },
+  "timeout":60,
+  "method":"chacha20-ietf-poly1305",
+  "fast_open":true
+}
+```
+**添加启动服务**  
+1.创建系统服务
+```
+$vim /etc/systemd/system/ssmanager.service
+
+[Unit]
+Description=Shadowsocks Manager Server
+
+[Service]
+User=root
+Group=root
+Type=simple
+ExecStart=/usr/local/bin/ss-manager --manager-address /var/run/shadowsocks-manager.sock -c /etc/shadowsocks/config.json -a shadowsocks start
+ExecStop=/usr/local/bin/ss-manager --manager-address /var/run/shadowsocks-manager.sock -c /etc/shadowsocks/config.json -a shadowsocks stop
+
+[Install]
+WantedBy=multi-user.target
+```
+2. 设置开机启动
+```
+systemctl enable ssmanager
+systemctl start ssmanager
+```
+配置好防火墙就可以使用了
 
 ### CentOS
 ```
