@@ -48,8 +48,8 @@ Description=Shadowsocks Manager Server
 User=root
 Group=root
 Type=simple
-ExecStart=/usr/local/bin/ss-manager --manager-address /var/run/shadowsocks-manager.sock -c /etc/shadowsocks/config.json -a shadowsocks start
-ExecStop=/usr/local/bin/ss-manager --manager-address /var/run/shadowsocks-manager.sock -c /etc/shadowsocks/config.json -a shadowsocks stop
+ExecStart=/usr/local/bin/ss-manager --manager-address /var/run/shadowsocks-manager.sock -c /etc/shadowsocks-libev/mu-config.json -a shadowsocks start
+ExecStop=/usr/local/bin/ss-manager --manager-address /var/run/shadowsocks-manager.sock -c /etc/shadowsocks-libev/mu-config.json -a shadowsocks stop
 
 [Install]
 WantedBy=multi-user.target
