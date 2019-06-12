@@ -20,3 +20,17 @@ sudo vim /etc/default/shadowsocks-libev
 sudo /etc/init.d/shadowsocks-libev start    # for sysvinit, or
 sudo systemctl start shadowsocks-libev      # for systemd
 ```
+
+### config.json 配置文件
+```
+{
+    "server":["::", "0.0.0.0"],
+    "mode":"tcp_and_udp",
+    "server_port":8843,
+    "local_port":1080,
+    "password":"password",
+    "timeout":60,
+    "method":"chacha20-ietf-poly1305"
+}
+```
+如果不行：修改为`"server":["::1", "127.0.0.1"],`
