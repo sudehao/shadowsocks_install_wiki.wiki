@@ -35,7 +35,7 @@ sudo systemctl start shadowsocks-libev      # for systemd
 ```
 如果不行：修改为`"server":["::1", "127.0.0.1"],`
 
-个人使用："timeout":600,
+个人使用：`"timeout":600,`
 
 目前仅推荐使用AEAD算法：
 ```
@@ -62,6 +62,6 @@ sudo make install
 ```
 ### config.json 配置文件添加字段
 ```json
-  “plugin”：“obfs-server” ，
-  “plugin_opts”：“obfs = tls; obfs-host = yunjiasu-cdn.net” 
+  "plugin":"obfs-server",
+  "plugin_opts":"obfs = tls; obfs-host = yunjiasu-cdn.net" 
 ```
