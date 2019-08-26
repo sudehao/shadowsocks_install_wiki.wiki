@@ -34,3 +34,5 @@ sudo systemctl start shadowsocks-libev      # for systemd
 }
 ```
 如果不行：修改为`"server":["::1", "127.0.0.1"],`
+
+如果个人使用："timeout":600,
