@@ -52,7 +52,7 @@ sudo apt-get update && sudo apt-get upgrade
 ## shadowsocks_libev 添加混淆
 ### 安装simple-obfs
 ```bash
-sudo apt-get install --no-install-recommended build-essential autoconf libtool libssl-dev libpcre3-dev libc-ares-dev libev-dev asciidoc xmlto automake git 
+sudo apt-get install --no-install-recommends build-essential autoconf libtool libssl-dev libpcre3-dev libev-dev asciidoc xmlto automake git
 git clone https://github.com/shadowsocks/simple-obfs.git 
 cd simple-obfs 
 git submodule update --init --recursive 
