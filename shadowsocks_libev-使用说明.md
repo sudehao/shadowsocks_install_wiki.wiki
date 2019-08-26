@@ -63,5 +63,5 @@ sudo make install
 ### config.json 配置文件添加字段
 ```json
   "plugin":"obfs-server",
-  "plugin_opts":"obfs = tls; obfs-host = www.hostname.com" 
+  "plugin_opts":"obfs=tls;obfs-host=www.hostname.com" 
 ```
