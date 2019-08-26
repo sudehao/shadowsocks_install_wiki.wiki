@@ -59,8 +59,6 @@ git submodule update --init --recursive
 ./autogen.sh 
 ./configure&& make 
 sudo make install 
-cd .. 
-rm -rf simple-obfs
 ```
 ### config.json 配置文件添加字段
 ```json
