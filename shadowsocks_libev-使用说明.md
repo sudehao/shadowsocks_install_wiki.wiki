@@ -1,4 +1,4 @@
-## Debian & Ubuntu
+## 安装shadowsocks_libev（Debian & Ubuntu）
 ### Install from repository
 Shadowsocks-libev is available in the official repository for following distributions:
 
@@ -35,4 +35,14 @@ sudo systemctl start shadowsocks-libev      # for systemd
 ```
 如果不行：修改为`"server":["::1", "127.0.0.1"],`
 
-如果个人使用："timeout":600,
+个人使用："timeout":600,
+
+目前仅推荐使用AEAD算法：
+```
+chacha20-IETF-poly1305
+AES-256-GCM
+AES-192-GCM
+AES-128-GCM
+```
+
+## 
