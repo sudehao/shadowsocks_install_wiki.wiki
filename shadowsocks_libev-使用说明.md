@@ -1,4 +1,4 @@
-## 安装shadowsocks_libev（Debian & Ubuntu）
+## 安装 shadowsocks_libev（Debian & Ubuntu）
 ### Install from repository
 Shadowsocks-libev is available in the official repository for following distributions:
 
@@ -45,4 +45,21 @@ AES-192-GCM
 AES-128-GCM
 ```
 
-## 
+## shadowsocks_libev 添加混淆
+### 安装simple-obfs
+```bash
+sudo apt-get install --no-install-recommended build-essential autoconf libtool libssl-dev libpcre3-dev libc-ares-dev libev-dev asciidoc xmlto automake git 
+git clone https://github.com/shadowsocks/simple-obfs .git 
+cd simple-obfs 
+git submodule update --init --recursive 
+./autogen.sh 
+./configure&& make 
+sudo make install 
+cd .. 
+rm -rf simple-obfs
+```
+### config.json 配置文件添加字段
+```json
+  “plugin”：“obfs-server” ，
+  “plugin_opts”：“obfs = tls; obfs-host = yunjiasu-cdn.net” 
+```
