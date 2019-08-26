@@ -44,6 +44,10 @@ AES-256-GCM
 AES-192-GCM
 AES-128-GCM
 ```
+### 升级
+```bash
+sudo apt-get update && sudo apt-get upgrade
+```
 
 ## shadowsocks_libev 添加混淆
 ### 安装simple-obfs
