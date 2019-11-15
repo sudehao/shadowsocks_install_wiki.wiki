@@ -7,7 +7,7 @@
 ### 1. 制作密钥对
 
 首先在服务器上制作密钥对。首先用密码登录到你打算使用密钥登录的账户，然后执行以下命令：
-```
+```bash
 [root@host ~]$ ssh-keygen -m PEM -t rsa -b 4096  # 建立密钥对（旧版，兼容PuTTY Key Generator）
 Generating public/private rsa key pair.
 Enter file in which to save the key (/root/.ssh/id_rsa): # 按 Enter
