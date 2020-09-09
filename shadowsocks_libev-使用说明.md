@@ -49,7 +49,7 @@ AES-128-GCM
 sudo apt-get update && sudo apt-get upgrade
 ```
 
-## shadowsocks_libev 添加混淆
+## shadowsocks_libev 添加混淆（非必须）
 ### 安装simple-obfs
 ```bash
 sudo apt-get install --no-install-recommends build-essential autoconf libtool libssl-dev libpcre3-dev libev-dev asciidoc xmlto automake git
