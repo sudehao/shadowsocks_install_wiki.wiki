@@ -6,10 +6,10 @@
 #### 安裝和更新 V2Ray：
 ```
 // 安裝執行檔和 .dat 資料檔
-# bash <(curl -L https://raw.githubusercontent.com/v2fly/fhs-install-v2ray/master/install-release.sh)
+bash <(curl -L https://raw.githubusercontent.com/v2fly/fhs-install-v2ray/master/install-release.sh)
 ```
-#### 服务端配置：
-```base
+服务端配置：
+```json
 {
   "inbounds": [
     {
