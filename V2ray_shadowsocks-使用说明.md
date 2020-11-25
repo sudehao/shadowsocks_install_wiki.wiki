@@ -5,7 +5,7 @@
 [v2fly/fhs-install-v2ray](https://github.com/v2fly/fhs-install-v2ray)
 #### 安裝和更新 V2Ray：
 ```
-// 安裝執行檔和 .dat 資料檔
+// 安装执行程序和 .dat 数据档
 bash <(curl -L https://raw.githubusercontent.com/v2fly/fhs-install-v2ray/master/install-release.sh)
 ```
 服务端配置：
@@ -30,8 +30,15 @@ bash <(curl -L https://raw.githubusercontent.com/v2fly/fhs-install-v2ray/master/
   ]
 }
 ```
-
-#### 安裝最新發行的 geoip.dat 和 geosite.dat
+目前仅推荐使用AEAD算法：
+```
+//不同的AEAD算法根据硬件和软件库的支持不同，而效率不一样。
+chacha20-IETF-poly1305  //不了解的情况使用这个
+AES-256-GCM
+AES-192-GCM
+AES-128-GCM
+```
+#### 安裝最新发行的 geoip.dat 和 geosite.dat
 ```
 bash <(curl -L https://raw.githubusercontent.com/v2fly/fhs-install-v2ray/master/install-dat-release.sh)
 ```
