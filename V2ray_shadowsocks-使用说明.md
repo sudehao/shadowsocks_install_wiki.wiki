@@ -9,7 +9,7 @@
 # bash <(curl -L https://raw.githubusercontent.com/v2fly/fhs-install-v2ray/master/install-release.sh)
 ```
 #### 服务端配置：
-```JSON
+```base
 {
   "inbounds": [
     {
