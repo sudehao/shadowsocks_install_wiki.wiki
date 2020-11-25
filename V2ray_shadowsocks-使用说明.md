@@ -8,7 +8,7 @@
 // 安装执行程序和 .dat 数据档
 bash <(curl -L https://raw.githubusercontent.com/v2fly/fhs-install-v2ray/master/install-release.sh)
 ```
-服务端配置：
+shadowsocks协议的服务端配置：
 ```json
 {
   "inbounds": [
@@ -51,3 +51,39 @@ bash <(curl -L https://raw.githubusercontent.com/v2fly/fhs-install-v2ray/master/
 
 ## 客户端安装
 [各种平台客户端](https://www.v2ray.com/awesome/tools.html)
+
+shadowsocks协议的客户端配置：
+```
+{
+  "inbounds": [
+    {
+      "port": 1080, // 监听端口
+      "protocol": "socks", // 入口协议为 SOCKS 5
+      "sniffing": {
+        "enabled": true,
+        "destOverride": ["http", "tls"]
+      },
+      "settings": {
+        "auth": "noauth"  // 不认证
+      }
+    }
+  ],
+  "outbounds": [
+    {
+      "protocol": "shadowsocks",
+      "settings": {
+        "servers": [
+          {
+            "address": "serveraddr.com", // Shadowsocks 的服务器地址
+            "method": "aes-128-gcm", // Shadowsocks 的加密方式
+            "ota": false, // 是否开启 OTA，true 为开启
+            "password": "sspasswd", // Shadowsocks 的密码
+            "port": 1024  
+          }
+        ]
+      }
+    }
+  ]
+}
+```
+[配置来源](https://toutyrater.github.io/basic/Shadowsocks.html)
