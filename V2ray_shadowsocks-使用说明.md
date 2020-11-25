@@ -38,6 +38,14 @@ AES-256-GCM
 AES-192-GCM
 AES-128-GCM
 ```
+管理v2ray进程服务：
+```
+systemctl start v2ray
+systemctl stop v2ray
+systemctl status v2ray
+systemctl enable v2ray
+```
+
 #### 安裝最新发行的 geoip.dat 和 geosite.dat
 ```
 bash <(curl -L https://raw.githubusercontent.com/v2fly/fhs-install-v2ray/master/install-dat-release.sh)
