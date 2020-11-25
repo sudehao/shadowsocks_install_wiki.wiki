@@ -9,7 +9,7 @@
 bash <(curl -L https://raw.githubusercontent.com/v2fly/fhs-install-v2ray/master/install-release.sh)
 ```
 shadowsocks协议的服务端配置：
-```json
+```js
 {
   "inbounds": [
     {
@@ -53,7 +53,7 @@ bash <(curl -L https://raw.githubusercontent.com/v2fly/fhs-install-v2ray/master/
 [各种平台客户端](https://www.v2ray.com/awesome/tools.html)
 
 shadowsocks协议的客户端配置：
-```
+```js
 {
   "inbounds": [
     {
