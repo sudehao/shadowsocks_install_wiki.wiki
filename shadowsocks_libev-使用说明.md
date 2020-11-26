@@ -48,7 +48,7 @@ AES-128-GCM
 ```bash
 sudo apt-get update && sudo apt-get upgrade
 ```
-
+====================已去除该功能======================
 ## shadowsocks_libev 添加混淆（非必须）
 ### 安装simple-obfs
 ```bash
