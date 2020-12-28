@@ -95,3 +95,77 @@ shadowsocks协议的客户端配置：
 }
 ```
 [配置来源](https://toutyrater.github.io/basic/Shadowsocks.html)
+
+### 服务器中“多IP入口”与“多IP出口”的配置
+如果无需求，不需要使用此项中的配置
+```JSON
+{
+  "log": {
+    "access": "none",
+    "error": "/var/log/v2ray/error.log",
+    "loglevel": "warning"
+  },
+  "inbounds": [
+    {
+      "listen": "ip01",
+      "port": 10000,
+      "protocol": "shadowsocks",
+      "settings": {
+        "method": "aes-128-gcm",
+        "ota": false,
+        "password": "password"
+      },
+      "tag": "in-ip01"
+    },
+    {
+      "listen": "ip02",
+      "port": 10000,
+      "protocol": "shadowsocks",
+      "settings": {
+        "method": "aes-128-gcm",
+        "ota": false,
+        "password": "password"
+      },
+      "tag": "in-ip02"
+    }
+  ],
+  "outbounds": [
+    {
+      "sendThrough": "ip01",
+      "protocol": "freedom",
+      "settings": {},
+      "tag": "out-ip01"
+    },
+    {
+      "sendThrough": "ip02",
+      "protocol": "freedom",
+      "settings": {},
+      "tag": "out-ip02"
+    }
+  ],
+  "routing": {
+    "rules": [
+      {
+        "type": "field",
+        "inboundTag": [
+          "in-ip01"
+        ],
+        "outboundTag": "out-ip01"
+      },
+      {
+        "type": "field",
+        "inboundTag": [
+          "in-ip02"
+        ],
+        "outboundTag": "out-ip02"
+      }
+    ]
+  },
+  "dns": {
+    "servers": [
+      "8.8.4.4",
+      "8.8.8.8"
+    ]
+  }
+}
+```
