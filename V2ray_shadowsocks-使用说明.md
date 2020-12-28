@@ -1,5 +1,5 @@
 ## 服务端安装
-[官方安装教学](https://www.v2fly.org/guide/install.html target="_blank")
+[官方安装教学](https://www.v2fly.org/guide/install.html)
 
 ### Linux 下安装：
 [v2fly/fhs-install-v2ray](https://github.com/v2fly/fhs-install-v2ray)
