@@ -61,7 +61,7 @@ bash <(curl -L https://raw.githubusercontent.com/v2fly/fhs-install-v2ray/master/
 [各种平台客户端](https://www.v2ray.com/awesome/tools.html)
 
 shadowsocks协议的客户端配置：
-```js
+```json
 {
   "inbounds": [
     {
@@ -141,10 +141,26 @@ shadowsocks协议的客户端配置：
       "protocol": "freedom",
       "settings": {},
       "tag": "out-ip02"
+    },
+    {
+      "protocol": "freedom",
+      "tag": "direct"
+    },
+    {
+      "protocol": "blackhole",
+      "tag": "block"
     }
   ],
   "routing": {
+    "domainStrategy": "AsIs",
     "rules": [
+      {
+        "type": "field",
+        "ip": [
+          "geoip:private"
+        ],
+        "outboundTag": "block"
+      },
       {
         "type": "field",
         "inboundTag": [
@@ -159,12 +175,6 @@ shadowsocks协议的客户端配置：
         ],
         "outboundTag": "out-ip02"
       }
-    ]
-  },
-  "dns": {
-    "servers": [
-      "8.8.4.4",
-      "8.8.8.8"
     ]
   }
 }
