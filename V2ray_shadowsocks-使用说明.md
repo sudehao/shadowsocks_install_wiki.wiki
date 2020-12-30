@@ -9,25 +9,49 @@
 bash <(curl -L https://raw.githubusercontent.com/v2fly/fhs-install-v2ray/master/install-release.sh)
 ```
 shadowsocks协议的服务端配置：
-```js
+```json
 {
+  "log": {
+    "loglevel": "warning"
+  },
   "inbounds": [
     {
+      "listen": "0.0.0.0",
       "port": 1024, // 监听端口
       "protocol": "shadowsocks",
       "settings": {
         "method": "aes-128-gcm",
         "ota": false, // 是否开启 OTA
         "password": "sspasswd"
+      },
+      "streamSettings": {
+        "network": "tcp"
       }
     }
   ],
   "outbounds": [
     {
       "protocol": "freedom",  
-      "settings": {}
+      "settings": {},
+      "tag": "direct"
+    },
+    {
+      "protocol": "blackhole",
+      "tag": "block"
     }
-  ]
+  ],
+  "routing": {
+    "domainStrategy": "AsIs",
+    "rules": [
+      {
+        "type": "field",
+        "ip": [
+          "geoip:private"
+        ],
+        "outboundTag": "block"
+      }
+    ]
+  }
 }
 ```
 目前仅推荐使用AEAD算法：
@@ -65,15 +89,19 @@ shadowsocks协议的客户端配置：
 {
   "inbounds": [
     {
+      "listen": "127.0.0.1",
       "port": 1080, // 监听端口
       "protocol": "socks", // 入口协议为 SOCKS 5
-      "sniffing": {
-        "enabled": true,
-        "destOverride": ["http", "tls"]
-      },
       "settings": {
-        "auth": "noauth"  // 不认证
+        "auth": "noauth",
+        "udp": true,
+        "ip": "127.0.0.1"
       }
+    },
+    {
+      "listen": "127.0.0.1",
+      "port": "1081",
+      "protocol": "http"
     }
   ],
   "outbounds": [
@@ -89,9 +117,29 @@ shadowsocks协议的客户端配置：
             "port": 1024  
           }
         ]
-      }
+      },
+      "streamSettings": {
+        "network": "tcp"
+      },
+      "tag": "proxy"
+    },
+    {
+      "protocol": "freedom",
+      "tag": "direct"
     }
-  ]
+  ],
+  "routing": {
+    "domainStrategy": "AsIs",
+    "rules": [
+      {
+        "type": "field",
+        "ip": [
+            "geoip:private"
+        ],
+        "outboundTag": "direct"
+      }
+    ]
+  },
 }
 ```
 [配置来源](https://toutyrater.github.io/basic/Shadowsocks.html)
