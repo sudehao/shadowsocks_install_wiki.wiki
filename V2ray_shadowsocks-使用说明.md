@@ -196,6 +196,7 @@ shadowsocks协议的客户端配置：
     },
     {
       "protocol": "blackhole",
+      "settings": {},
       "tag": "block"
     }
   ],
