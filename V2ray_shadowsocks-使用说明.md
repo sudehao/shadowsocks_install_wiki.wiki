@@ -37,6 +37,7 @@ shadowsocks协议的服务端配置：
     },
     {
       "protocol": "blackhole",
+      "settings": {},
       "tag": "block"
     }
   ],
