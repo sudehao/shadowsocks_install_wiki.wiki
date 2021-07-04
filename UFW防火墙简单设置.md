@@ -43,4 +43,5 @@ sudo ufw enable
 sudo ufw default deny 
 ```
 这样设置已经很安全，如果有特殊需要，可以使用sudo ufw allow开启相应服务。
-[UFW防中文使用指南）](https://wiki.ubuntu.com.cn/Ufw%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97)
+
+[UFW防中文使用指南](https://wiki.ubuntu.com.cn/Ufw%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97)
