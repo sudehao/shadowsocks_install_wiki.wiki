@@ -23,3 +23,4 @@ $ deactivate
 没有使用virtualenvwrapper前，可以直接删除venv文件夹来删除环境（详见virtualenvwrapper相关内容）
 
 ## 6.使用virtualenv虚拟环境
+进入环境后，一切操作和正常使用python一样 安装包使用pip install 包
