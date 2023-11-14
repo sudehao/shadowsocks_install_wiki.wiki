@@ -8,7 +8,7 @@
 // 安装执行程序和 .dat 数据档
 bash <(curl -L https://raw.githubusercontent.com/v2fly/fhs-install-v2ray/master/install-release.sh)
 ```
-shadowsocks协议的服务端配置：
+shadowsocks协议的服务端的一般配置：
 ```json
 {
   "log": {
@@ -225,6 +225,94 @@ shadowsocks协议的客户端配置：
         ],
         "outboundTag": "out-ip02"
       }
+    ]
+  }
+}
+```
+### 服务器中“单IP入口”与“多socks账户出口”的配置
+如果无需求，不需要使用此项中的配置
+```
+{
+  "log": {
+    "loglevel": "warning"
+  },
+  "inbounds": [
+    {
+      "listen": "0.0.0.0",
+      "port": 12345, 
+      "protocol": "shadowsocks",
+      "settings": {
+        "method": "aes-128-gcm",
+        "password": "ss"
+      },
+      "streamSettings": {
+        "network": "tcp"
+      }
+    },
+    {
+      "listen": "0.0.0.0",
+      "port": 12346,
+      "protocol": "shadowsocks",
+      "settings": {
+        "method": "aes-128-gcm",
+        "password": "ss"
+      },
+      "streamSettings": {"network": "tcp"},
+      "tag": "in-ip01"
+    }
+  ],
+  "outbounds": [
+    {
+      "protocol": "freedom",  
+      "settings": {},
+      "tag": "direct"
+    },
+    {
+      "protocol": "blackhole",
+      "settings": {},
+      "tag": "block"
+    },
+    {
+      "protocol": "socks",
+      "settings": {
+        "servers": [{
+          "address": "dizhi",
+          "port": 2160,
+          "users": [
+            {
+              "user": "username",
+              "pass": "pwd",
+              "level": 0
+            }
+          ]
+        }]
+      },
+      "tag": "out-ip01"
+    }
+  ],
+  "routing": {
+    "domainStrategy": "AsIs",
+    "rules": [
+      {
+        "type": "field",
+        "ip": [
+          "geoip:private"
+        ],
+        "outboundTag": "block"
+      },
+      {
+        "type": "field",
+        "inboundTag": [
+          "in-ip01"
+        ],
+        "outboundTag": "out-ip01"
+      }
+    ]
+  },
+  "dns": {
+    "servers": [
+      "8.8.4.4",
+      "8.8.8.8"
     ]
   }
 }
